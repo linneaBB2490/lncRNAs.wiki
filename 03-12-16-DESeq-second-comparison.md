@@ -3,7 +3,7 @@ I ran the DESeq on SW620 treated with DMSO and SW620 treated with E2 using follo
 data2=data[,13:16]
 $just compare the columns 13-16
 
-conds1=c("SW620_DMSO", "SW620_DMSO", "SW480_E2", "SW480_E2")
+conds1=c("SW620_DMSO", "SW620_DMSO", "SW620_E2", "SW620_E2")
 
 cds1 = newCountDataSet(data2,conds1)
 
