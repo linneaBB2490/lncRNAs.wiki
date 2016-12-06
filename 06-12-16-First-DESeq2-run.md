@@ -4,7 +4,7 @@
 
 countdata <- read.table("counts_lncRNAs.txt", header=TRUE, row.names=1)
 
-countdata <- countdata[ ,-5:-18] #First comparison, first 4 columns. 
+countdata <- countdata[ ,-5:-18] $First comparison, first 4 columns. 
 
 coldata <- data.frame(row.names=colnames(countdata), condition)
 
