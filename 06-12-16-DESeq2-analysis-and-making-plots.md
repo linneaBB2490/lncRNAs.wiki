@@ -12,7 +12,7 @@ with(subset(res, padj<.05 & abs(log2FoldChange)>1), points(log2FoldChange, -log1
 
 $Volcanoplot on all the genes, SW620_parental vs SW480_parental
 
-![](https://github.com/linneaBB2490/lncRNAs/files/638725/Rplots.pdf)
+![](https://cloud.githubusercontent.com/assets/24250437/21005502/62472290-bd35-11e6-8778-bd7b6be69bcb.jpg)
 
 $The project is really straightforward, we already got the count_table from NGI, so they had done all the analysis. We are now planning to do the analysis from the beginning. NGI used topHat for the alignment nut we are planning to use star. So now the group will focus on running Star on the raw data. 
 
