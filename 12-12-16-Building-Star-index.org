@@ -22,7 +22,6 @@ gunzip Homo_sapiens.GRCh38.77.gtf.gz
 
 #!/bin/bash
 # Run the script like this:
-# sbatch <OPTIONS> sbatch_template.sh
 # Where the OPTIONS are all of:
 #SBATCH -A g2016025 #SBATCH -t 2:00:00 #SBATCH -p node #SBATCH -o star.aln.out
 #SBATCH -p node -n 8
