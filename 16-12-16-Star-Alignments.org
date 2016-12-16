@@ -1,0 +1,20 @@
+After the index file was created I have been struggling to get the Alignment to work. First I got some different exitcodes and then I didn't got any exitcode but the Align failed due to TIMEOUT. I have now managed to get the Alignment to work with following sbatch script:
+#+BEGIN_EXAMPLE
+#!/bin/bash
+# Run the script like this:
+# Options
+#SBATCH -A g2016025
+#SBATCH -t 2:00:00
+#SBATCH -o star.align1.out
+#SBATCH -p node -n 8
+#SBATCH --mail-type=All
+#SBATCH --mail-user=linnea.pettersson@scilifelab.se
+
+module load bioinfo-tools module load star
+
+cd /home/linneape/myNGSdir/Alignment/201
+
+STAR --genomeDir /home/linneape/myNGSdir/data/GRCh38/star_indices_overhang100 --runThreadN 8 --readFilesIn /home/linneape/myNGSdir/P5501_201_S7_L001_R1_001.fastq /home/linneape/myNGSdir/P5501_201_S7_L002_R1_001.fastq --outFileNamePrefix /home/linneape/myNGSdir/Alignment/201/Star1
+#+END_EXAMPLE
+
+I have created the Alignments for the first four samples (SW620_parental in duplicate and SW480_parental in duplicate). I will use these output samfiles and try to run HTSeq to get the count files that we will use for the differential expression analysis. 
