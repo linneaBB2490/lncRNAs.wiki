@@ -6,7 +6,9 @@ I used the following commands for the run:
 
 countdata <- read.table("counts_lncRNAs.txt", header=TRUE, row.names=1)
 
-countdata <- countdata[ ,-5:-18] $First comparison, first 4 columns. 
+countdata <- countdata[ ,-5:-18] $First comparison, first 4 columns.
+
+condition <- factor(c(rep("SW620_ER", 2), rep("SW620_MOCK", 2)))
 
 coldata <- data.frame(row.names=colnames(countdata), condition)
 
