@@ -1,6 +1,6 @@
 * Using Star and HTseq to get count files from fastqfiles
 
-I have been struggling to get the read count table over the last week. I have tried with both HTSeq and also with Star by adding quantMode GeneCounts. I have managed to get the counts but 99.5% of the reads were unmapped, which is really strange. I have treated the samples being paired-end reads but they are in fact single-end reads but the same samples were run on two different lanes to increase the reads. So I ran separate Star runs on the two fastq files from the same sample run on different lanes. After that I used HTSeq instead of Star since Star gave separate count files for the sample run on different lanes. Before I ran HTSeq I sorted the bam files and after that I merged the bamfiles to one common file. 
+I have been struggling to get the read count table over the last week. I have tried with both HTSeq and also with Star by adding *quantMode GeneCounts*. I have managed to get the counts but 99.5% of the reads were unmapped, which is really strange. I have treated the samples being paired-end reads but they are in fact single-end reads but the same samples were run on two different lanes to increase the reads. So I ran separate Star runs on the two fastq files from the same sample run on different lanes. After that I used HTSeq instead of Star since Star gave separate count files for the sample run on different lanes. Before I ran HTSeq I sorted the bam files and after that I merged the bamfiles to one common file. 
 
 ** Star run
 #+BEGIN_EXAMPLE
