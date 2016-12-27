@@ -1,0 +1,54 @@
+*Using Star and HTseq to get count files from fastqfiles
+
+I have been struggling to get the read count table over the last week. I have tried with both HTSeq and also with Star by adding --quantMode GeneCounts. I have managed to get the counts but 99.5% of the reads were unmapped, which is really strange. I have treated the samples being paired-end reads but they are in fact single-end reads but the same samples were run on two different lanes to increase the reads. So I ran separate Star runs on the two fastq files from the same sample run on different lanes. After that I used HTSeq instead of Star since Star gave separate count files for the sample run on different lanes. Before I ran HTSeq I sorted the bam files and after that I merged the bamfiles to one common file. 
+
+**Star run
+#+BEGIN_EXAMPLE
+$First Star run
+#!/bin/bash
+# Run the script like this:
+# Options
+#SBATCH -A g2016025
+#SBATCH -t 2:00:00
+#SBATCH -o star.align1.out
+#SBATCH -p node -n 8
+#SBATCH --mail-type=All
+#SBATCH --mail-user=linnea.pettersson@scilifelab.se
+
+module load bioinfo-tools module load star module load samtools
+
+STAR --genomeDir /home/linneape/myNGSdir/data/GRCh38/star_indices_overhang100 --runThreadN 8 --readFilesIn /proj/b2015354/INBOX/C.Williams_16_02/P5501_201/160914_AH3C3JBCXY/P5501_201_S7_L001_R1_001.fastq.gz --readFilesCommand zcat --outFileNamePrefix /home/linneape/glob/private/Align/Star1
+
+$Second Star run
+STAR --genomeDir /home/linneape/myNGSdir/data/GRCh38/star_indices_overhang100 --runThreadN 8 --readFilesIn /proj/b2015354/INBOX/C.Williams_16_02/P5501_201/160914_AH3C3JBCXY/P5501_201_S7_L002_R1_001.fastq.gz --readFilesCommand zcat --outFileNamePrefix /home/linneape/glob/private/Align/Star1-1
+
+samtools view -bS Star1Aligned.out.sam > Star1Aligned.out.bam
+samtools view -bS Star1-1Aligned.out.sam > Star1-1Aligned.out.bam
+samtools sort Star1Aligned.out.bam Star1Aligned.out_sorted
+samtools sort Star1-1Aligned.out.bam Star1-1Aligned.out_sorted
+samtools merge Star1Alignedmerged_sorted.bam Star1Aligned.out_sorted.bam Star1-1Aligned.out_sorted.bam
+#+END_EXAMPLE
+
+**HTSeq run
+#+BEGIN_EXAMPLE
+#!/bin/bash
+# Run the script like this:
+# Options
+#SBATCH -A g2016025
+#SBATCH -t 2:00:00
+#SBATCH -o htseqcount1.out
+#SBATCH -p node -n 8
+#SBATCH --mail-type=All
+#SBATCH --mail-user=linnea.pettersson@scilifelab.se
+
+module load bioinfo-tools
+module load htseq
+
+cd /home/linneape/glob/private/HTSeq1
+
+htseq-count -m intersection-strict -t exon -i gene_name -f bam /home/linneape/myNGSdir/Alignment/201/Star1Alignedmerged_sorted.bam /home/linneape/myNGSdir/data/GRCh38/annotation/Homo_sapiens.GRCh38.77.gtf > htseqcount1_out.txt
+#+END_EXAMPLE
+
+Now I have finally figured out how to get the counts by using HTSeq and I will continue to run star to get the merged bam files that will be the input for HTSeq to get all the count files. Dorines is working on a script to run DESeq2 on the count table that I will create. 
+
+
