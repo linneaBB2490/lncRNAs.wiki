@@ -1,0 +1,1 @@
+I remade the Starindex since the Log file stated that the mean length of the input reads was 51 bp. I changed the sjdbOverhang overhang to 50 instead of 100. Now I will realign the reads to the new star index and perform HTSeq to get the counts. 
