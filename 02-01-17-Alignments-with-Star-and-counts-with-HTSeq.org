@@ -1,0 +1,10 @@
+I have done all the alignments using Star with the new Star index. I have also generated a new count table with HTSeq. I started to analyze the count table with DESeq2. I started to look at the samples SW620_ERB vs SW620_MOCK since I know that ERb should be differentially expressed since it is only expressed in one of the samples. 
+
+I did not get any genes that were significantly changed. I ran DESeq2 on the count table generated with NGI and I saw that ERb was the only gene to be differentially expressed. Therefor I am not happy with our results. I looked at the workflow of NGI which are as follow: 
+
+1. Mapping: Reads were mapped with Tophat/2.0.4 to the Human genome assembly, build GRCh37.
+2. Merging: Bamfiles from samples run on different lanes were merged with samtools.
+3. Sorting and Marking duplicates: Merged bam files were sorted and duplicates removed using picard-tools/1.29.
+4. Counts for genes: Gene counts were generated using htseq/0.6.1 on bam files with duplicates included.
+
+We have used Star instead of tophat and we used the new Human genome assembly, build GRCh38. But that should not make our results weaker. Star is a good platform that is much faster and tophat and has higher accuracy. I think we should try to remove the duplicates and see if we can manage to get better results.  
