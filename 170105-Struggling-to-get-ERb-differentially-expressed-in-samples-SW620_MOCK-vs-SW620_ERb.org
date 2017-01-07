@@ -2,8 +2,8 @@ I removed the duplicates with samtools instead of picardtools. With picardtools 
 
 I used the following command to remove the duplicates:
 
-#+BEGIN_QUOTE
-samtools rmdup -sS StarxAlignedmerged_sorted.bam StarxAlignedmerged_sorted_Rmdupl.bam
-#+END_QUOTE
+#+BEGIN_EXAMPLE
+samtools rmdup -sS StarxAlignedmerged_sorted.bam StarxAlignedmerged_sorted_Rmdupl.bam 
+#+END_EXAMPLE
 
 After I removed the duplicates I reran HTSeq on the new bam files. So now we have the count_table that we will use for the differentially expression. I also ran DESeq2 for SW620_MOCK vs SW620_ERB but ERb still was not differentially expressed with the count_table generated with Star. I know that Star is more accurate than tophat and when I made a fast comparison for the results generated with star and tophat (count table from NGI) less genes were differentially expressed with the count table from star, which can be due to the better accuracy. But still ERb should be differentially expressed. Tophat may be a better platform in our case. I will try to run tophat myself and see if ERb will be differentially expressed. 
