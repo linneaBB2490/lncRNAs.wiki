@@ -1,0 +1,1 @@
+![count_tale_star.txt](https://github.com/linneaBB2490/lncRNAs/files/692259/count_tale_star.txt)
