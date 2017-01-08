@@ -1,0 +1,26 @@
+I tried to run tophat to see if the results got any better. The counts generated from NGI were much higher than the counts generated with star so I wanted to see if the counts were getting any higher when using tophat. I tested to run tophat as in Lab3 for one of the samples, two separate runs for the samples run on different lanes. Then I merged the two files before studying it. The counts were not getting any higher and when I looked at the counts for ERb (ESR2) the count were similar to what we got with star. NGI was using a later version of tophat, but I do not know why the counts in their table are so much higher than what we are getting. 
+
+*** Bash script for tophat 
+
+#+BEGIN_EXAMPLE 
+#!/bin/bash
+# Run the script like this:
+# Where the OPTIONS are all of:
+#SBATCH -A g2016025
+#SBATCH -t 4:00:00
+#SBATCH -p node -n 8
+#SBATCH -o tophat.out
+#SBATCH --mail-type=All
+#SBATCH --mail-user=linnea.pettersson@scilifelab.se
+
+module load bioinfo-tools
+module load samtools
+module load BEDTools
+module load python
+module load tophat/1.2.0
+module load bowtie
+module load htseq
+module load gcc/4.9
+
+tophat -o tophat6new_output -p 8 /proj/g2016025/LAB3/hg19 /home/linneape/myNGSdir/P5501_206_S1_L001_R1_001.fastq
+#+END_EXAMPLE
