@@ -1,0 +1,15 @@
+I made four Venn diagrams to compare the results from DESeq, DESeq2 and limma for the four different comparisons. I created excel files with the genes that were differentially expressed with a padj threshold <0.05 for the four different comparisons. The four files contained three columns with the genes differentially expressed with DESeq, DESeq2 and limma. 
+
+#+BEGIN_EXAMPLE
+library("gdata")
+geneLists <- read.csv("comp1SW620vsSW480.csv", stringsAsFactors=FALSE, header=FALSE)
+# To convert the data frame to separate gene lists with the empty strings removed we can use lapply() with the function(x) x[x != ""]
+geneLS <- lapply(as.list(geneLists), function(x) x[x != ""])
+names(geneLS) <- c("DESeq","DESeq2","limma")
+require("VennDiagram")
+VENN.LIST <- geneLS
+venn.plot <- venn.diagram(VENN.LIST , NULL, fill=c("red", "blue","green" ), alpha=c(0.5,0.5,0.5), cex = 2, cat.fontface=4, category.names=c("DESeq", "DESeq2","limma"), main="SW620_parental vs SW480_parental")
+pdf("venn_diagram_comp1.pdf")
+grid.draw(venn.plot)
+dev.off()
+#+END_EXAMPLE
