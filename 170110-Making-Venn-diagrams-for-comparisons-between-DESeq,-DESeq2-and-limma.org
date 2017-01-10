@@ -15,3 +15,5 @@ dev.off()
 #+END_EXAMPLE
 
 [[https://github.com/linneaBB2490/lncRNAs/files/695933/venn_diagram_comp1.pdf]]
+[[https://github.com/linneaBB2490/lncRNAs/files/695996/venn_diagram_comp2.pdf]]
+
