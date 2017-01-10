@@ -1,0 +1,116 @@
+I made some modification to the scripts Dorines crated and I ran both DESeq and DESeq2 for the four different comparisons. 
+
+** DESeq
+#+BEGIN_EXAMPLE
+# R script to run DESeq
+
+#source("http://www.bioconductor.org/biocLite.R")
+#biocLite("DESeq")
+
+library(DESeq)
+
+# Comparison 1: SW620 vs SW480
+
+datafile = read.table("/proj/b2015354/INBOX/C.Williams_16_02/analysis/quantification/count_table.txt", header = TRUE, row.names=1)
+data1=datafile[ ,-5:-18]
+conds = c("cond1", "cond1", "cond2", "cond2")
+cds = newCountDataSet(data1, conds)
+cds = estimateSizeFactors(cds)
+cds = estimateDispersions(cds)
+resDESeqcomp1 = nbinomTest(cds,"cond1", "cond2")
+resDESeqcomp1 <- resDESeqcomp1 [order(resDESeqcomp1$padj), ]
+write.csv(resDESeqcomp1, file="DESeq_comp1_SW620_vs_SW480.csv" )
+
+# Comparison 2: SW480+ER vs SW480
+datafile = read.table("/proj/b2015354/INBOX/C.Williams_16_02/analysis/quantification/count_table.txt", header = TRUE, row.names=1)
+data1=datafile[ , 9:12]
+conds = c("cond1", "cond1", "cond2", "cond2")
+cds = newCountDataSet(data1, conds)
+cds = estimateSizeFactors(cds)
+cds = estimateDispersions(cds)
+resDESeqcomp2 = nbinomTest(cds,"cond1", "cond2")
+resDESeqcomp2 <- resDESeqcomp2 [order(resDESeqcomp2$padj), ]
+write.csv(resDESeqcomp2, file="DESeq_comp2_SW480+ER_vs_SW480.csv" )
+
+# Comparison 3: SW620+ER+E2 vs. SW620+ER+DMSO
+datafile = read.table("/proj/b2015354/INBOX/C.Williams_16_02/analysis/quantification/count_table.txt", header = TRUE, row.names=1)
+data1=datafile[ , 13:16]
+conds = c("cond1", "cond1", "cond2", "cond2")
+cds = newCountDataSet(data1, conds)
+cds = estimateSizeFactors(cds)
+cds = estimateDispersions(cds)
+resDESeqcomp3 = nbinomTest(cds,"cond1", "cond2")
+resDESeqcomp3 <- resDESeqcomp3 [order(resDESeqcomp3$padj), ]
+write.csv(resDESeqcomp3, file="DESeq_comp3_SW620+ER+E2_vs_SW620+ER.csv" )
+
+# Comparison 4: SW620 vs SW620+ER 
+datafile = read.table("/proj/b2015354/INBOX/C.Williams_16_02/analysis/quantification/count_table.txt", header = TRUE, row.names=1)
+data1=datafile[ , 5:8]
+conds = c("cond1", "cond1", "cond2", "cond2")
+cds = newCountDataSet(data1, conds)
+cds = estimateSizeFactors(cds)
+cds = estimateDispersions(cds)
+resDESeqcomp4 = nbinomTest(cds,"cond1", "cond2")
+resDESeqcomp4 <- resDESeqcomp4 [order(resDESeqcomp4$padj), ]
+write.csv(resDESeqcomp4, file="DESeq_comp4_SW4620+ER_vs_SW620.csv")
+#+END_EXAMPLE
+
+** DESeq2
+#+BEGIN_EXAMPLE
+# This is an R script to run DESeq2 on counts matrix originated by Tophat+HTSeq
+
+library("DESeq2")
+library(edgeR)
+
+#countData representing the count matrix
+#colData representing info about the sample (condition)
+countData <- read.table("/proj/b2015354/INBOX/C.Williams_16_02/analysis/quantification/count_table.txt", header = TRUE, row.names = 1)
+
+# Comparison 1: SW620 vs SW480
+countData <- countData[  ,1:4]
+#necessary to define condition
+condition <- factor(c(rep("SW620_parental", 2), rep("SW480_parental", 2)))
+#DataFrame to give samples info
+colData <- DataFrame(row.names = colnames(countData), condition)
+#function DESeqDataSetFromMatrix: matrix of read counts prepared
+dds <- DESeqDataSetFromMatrix(countData = countData, colData = colData, design = ~ condition)
+dds <- DESeq(dds)
+resDESeq2comp1 <- results(dds)
+resDESeq2comp1 <- resDESeq2comp1 [order(resDESeq2comp1$padj), ]
+write.csv(resDESeq2comp1, file = "DESeq2_comp1_SW620_vs_SW480.csv")
+
+# Comparison 2: SW480+ER vs SW480
+countData <- read.table("/proj/b2015354/INBOX/C.Williams_16_02/analysis/quantification/count_table.txt",, header = TRUE, row.names = 1)
+countData <- countData[  ,9:12]
+condition <- factor(c(rep("SW480_ER", 2), rep("SW480", 2)))
+colData <- DataFrame(row.names = colnames(countData), condition)
+dds <- DESeqDataSetFromMatrix(countData = countData, colData = colData, design = ~ condition)
+dds <- DESeq(dds)
+resDESeq2comp2 <- results(dds)
+resDESeq2comp2 <- resDESeq2comp2 [order(resDESeq2comp2$padj), ]
+write.csv(resDESeq2comp2, file = "DESeq2_comp2_SW480+ER_vs_SW480.csv")
+
+# Comparison 3: SW620+ER+E2 vs. SW620+ER+DMSO
+countData <- read.table("/proj/b2015354/INBOX/C.Williams_16_02/analysis/quantification/count_table.txt", header = TRUE, row.names = 1)
+countData <- countData[  ,13:16]
+condition <- factor(c(rep("SW620+ER+E2", 2), rep("SW620+ER", 2)))
+colData <- DataFrame(row.names = colnames(countData), condition)
+dds <- DESeqDataSetFromMatrix(countData = countData, colData = colData, design = ~ condition)
+dds <- DESeq(dds)
+resDESeq2comp3 <- results(dds)
+resDESeq2comp3 <- resDESeq2comp3 [order(resDESeq2comp3$padj), ]
+write.csv(resDESeq2comp3, file = "DESeq2_comp3_SW620+ER+E2_vs_SW620+ER.csv")
+
+# Comparison 4: SW620 vs SW620+ER
+countData <- read.table("/proj/b2015354/INBOX/C.Williams_16_02/analysis/quantification/count_table.txt", header = TRUE, row.names = 1)
+countData <- countData[  ,5:8]
+condition <- factor(c(rep("SW620+ER+E2", 2), rep("SW620+ER", 2)))
+colData <- DataFrame(row.names = colnames(countData), condition)
+dds <- DESeqDataSetFromMatrix(countData = countData, colData = colData, design = ~ condition)
+dds <- DESeq(dds)
+resDESeq2comp4 <- results(dds)
+resDESeq2comp4 <- resDESeq2comp4 [order(resDESeq2comp4$padj), ]
+write.csv(resDESeq2comp4, file = "DESeq2_comp4_SW620+ER_vs_SW620.csv")
+#+END_EXAMPLE
+
+The scripts were called from R with source. 
