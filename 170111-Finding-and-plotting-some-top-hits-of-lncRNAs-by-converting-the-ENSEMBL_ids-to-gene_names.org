@@ -1,0 +1,13 @@
+In order to find out which of the genes that are lncRNAs I converted the ensembl_ids to gene_names. I also included a description of the genes to fast find out if they are non-coding or not. 
+
+I used the following code:
+#+BEGIN_EXAMPLE
+library(biomaRt)
+df->read.csv("file_with_DE_genes.csv", header=FALSE)
+G_list <- getBM(filters= "ensembl_gene_id", attributes= c("ensembl_gene_id", " hgnc_symbol", "description"),values=df, mart= mart)
+write.csv(G_list, file="file_with_DE_genenames.csv")
+#+END_EXAMPLE
+
+Then I selected some interesting lncRNAs (maximum 10) and plotted them using prism. 
+
+I also continued to work on the poster so the result part is almost done. I am waiting for Nils to the volcano plots to get the results part done and then I will start to think of the conclusion part. 
