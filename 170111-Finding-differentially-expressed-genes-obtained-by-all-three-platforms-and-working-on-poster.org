@@ -1,0 +1,11 @@
+The venn diagrams was a nice indicator to see how the three different platforms for analyzing of DE genes overlapped. Since they overlapped quite good I thought it was interesting to focus on the genes shown to be differentially expressed by all three platforms. 
+
+In order to get a list of the genes that overlapped I used the following code (following the code for making the venn diagram):
+#+BEGIN_EXAMPLE
+require("gplots")
+a <- venn(VENN.LIST, show.plot=FALSE)
+inters <- attr(a,"intersections")
+write.table(inters$`DESeq:DESeq2:limma`,sep="\t")
+#+END_EXAMPLE
+
+I also made the introduction, methodology and began to write on the result part on the poster. 
