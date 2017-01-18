@@ -4,7 +4,7 @@ I used the following code:
 #+BEGIN_EXAMPLE
 library(biomaRt)
 df<-read.csv("file_with_DE_genes.csv", header=FALSE)
-G_list <- getBM(filters= "ensembl_gene_id", attributes= c("ensembl_gene_id", " hgnc_symbol", "description"),values=df, mart= mart)
+G_list <- getBM(filters= "ensembl_gene_id", attributes= c("ensembl_gene_id", "hgnc_symbol", "description"), values=df, mart=mart)
 write.csv(G_list, file="file_with_DE_genenames.csv")
 #+END_EXAMPLE
 
